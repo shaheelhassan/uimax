@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UIMAX - Modern Component Builder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    },
+                    animation: {
+                        'toast-in': 'toast-in 0.3s ease-out forwards',
+                        'toast-out': 'toast-out 0.3s ease-in forwards',
+                    },
+                    keyframes: {
+                        'toast-in': {
+                            '0%': { transform: 'translateY(100%) opacity(0)', opacity: '0' },
+                            '100%': { transform: 'translateY(0) opacity(1)', opacity: '1' },
+                        },
+                        'toast-out': {
+                            '0%': { transform: 'translateY(0) opacity(1)', opacity: '1' },
+                            '100%': { transform: 'translateY(-20px) opacity(0)', opacity: '0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
+</head>
+
+<body class="flex h-screen w-screen text-slate-800 bg-slate-50 overflow-hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="w-16 lg:w-64 bg-white border-r border-slate-200 flex flex-col z-20 shadow-sm">
+        <div class="h-32 flex items-center justify-center lg:justify-start lg:px-6 border-b border-slate-100">
+            <img src="{{ url_for('static', filename='assets/logo.png') }}" alt="UIMAX Logo"
+                class="h-28 w-auto object-contain">
+        </div>
+
+        <nav class="flex-1 overflow-y-auto py-4 space-y-1">
+            <button onclick="switchModule('live-canvas')" id="nav-btn-live-canvas"
+                class="w-full flex items-center px-4 py-3 text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors text-left border-r-2 border-transparent">
+                <i class="fa-solid fa-wand-magic-sparkles text-xl"></i>
+                <span class="ml-3 hidden lg:block">Live Canvas</span>
+            </button>
+            <button onclick="switchModule('button')" id="nav-btn-button"
+                class="w-full flex items-center px-4 py-3 bg-blue-50 text-blue-600 border-r-2 border-blue-600 font-medium transition-colors text-left">
+                <i class="fa-solid fa-hand-pointer text-xl"></i>
+                <span class="ml-3 hidden lg:block">Button</span>
+            </button>
+            <button onclick="switchModule('card')" id="nav-btn-card"
+                class="w-full flex items-center px-4 py-3 text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors text-left border-r-2 border-transparent">
+                <i class="fa-solid fa-layer-group text-xl"></i>
+                <span class="ml-3 hidden lg:block">Card</span>
+            </button>
+            <button onclick="switchModule('input')" id="nav-btn-input"
+                class="w-full flex items-center px-4 py-3 text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors text-left border-r-2 border-transparent">
+                <i class="fa-solid fa-font text-xl"></i>
+                <span class="ml-3 hidden lg:block">Input</span>
+            </button>
+            <button onclick="switchModule('background')" id="nav-btn-background"
+                class="w-full flex items-center px-4 py-3 text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors text-left border-r-2 border-transparent">
+                <i class="fa-solid fa-wand-magic-sparkles text-xl"></i>
+                <span class="ml-3 hidden lg:block">Background</span>
+            </button>
+            <button onclick="switchModule('spinner')" id="nav-btn-spinner"
+                class="w-full flex items-center px-4 py-3 text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors text-left border-r-2 border-transparent">
+                <i class="fa-solid fa-spinner text-xl"></i>
+                <span class="ml-3 hidden lg:block">Spinner</span>
+            </button>
+            <button onclick="switchModule('form')" id="nav-btn-form"
+                class="w-full flex items-center px-4 py-3 text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors text-left border-r-2 border-transparent">
+                <i class="fa-brands fa-wpforms text-xl"></i>
+                <span class="ml-3 hidden lg:block">Form Fields</span>
+            </button>
+            <button onclick="switchModule('avatar')" id="nav-btn-avatar"
+                class="w-full flex items-center px-4 py-3 text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors text-left border-r-2 border-transparent">
+                <i class="fa-solid fa-user-circle text-xl"></i>
+                <span class="ml-3 hidden lg:block">Avatars</span>
+            </button>
+            <button onclick="switchModule('badge')" id="nav-btn-badge"
+                class="w-full flex items-center px-4 py-3 text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors text-left border-r-2 border-transparent">
+                <i class="fa-solid fa-tag text-xl"></i>
+                <span class="ml-3 hidden lg:block">Badge</span>
+            </button>
+            <button onclick="switchModule('progress')" id="nav-btn-progress"
+                class="w-full flex items-center px-4 py-3 text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors text-left border-r-2 border-transparent">
+                <i class="fa-solid fa-bars-progress text-xl"></i>
+                <span class="ml-3 hidden lg:block">Progress</span>
+            </button>
+            <button onclick="switchModule('modal')" id="nav-btn-modal"
+                class="w-full flex items-center px-4 py-3 text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors text-left border-r-2 border-transparent">
+                <i class="fa-regular fa-window-maximize text-xl"></i>
+                <span class="ml-3 hidden lg:block">Modal</span>
+            </button>
+            <button onclick="switchModule('breadcrumb')" id="nav-btn-breadcrumb"
+                class="w-full flex items-center px-4 py-3 text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors text-left border-r-2 border-transparent">
+                <i class="fa-solid fa-route text-xl"></i>
+                <span class="ml-3 hidden lg:block">Breadcrumbs</span>
+            </button>
+            <button onclick="switchModule('navbar')" id="nav-btn-navbar"
+                class="w-full flex items-center px-4 py-3 text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors text-left border-r-2 border-transparent">
+                <i class="fa-regular fa-compass text-xl"></i>
+                <span class="ml-3 hidden lg:block">Navbar</span>
+            </button>
+            <button onclick="switchModule('hero')" id="nav-btn-hero"
+                class="w-full flex items-center px-4 py-3 text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors text-left border-r-2 border-transparent">
+                <i class="fa-solid fa-crown text-xl"></i>
+                <span class="ml-3 hidden lg:block">Hero</span>
+            </button>
+            <button onclick="switchModule('footer')" id="nav-btn-footer"
+                class="w-full flex items-center px-4 py-3 text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors text-left border-r-2 border-transparent">
+                <i class="fa-solid fa-anchor text-xl"></i>
+                <span class="ml-3 hidden lg:block">Footer</span>
+            </button>
+        </nav>
+
+        <div class="p-4 border-t border-slate-100 space-y-4">
+            <button class="flex items-center text-slate-500 hover:text-slate-900 transition-colors w-full">
+                <i class="fa-solid fa-gear text-xl"></i>
+                <span class="ml-3 hidden lg:block font-medium">Settings</span>
+            </button>
+            <div class="hidden lg:block pt-2">
+                <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1 px-1">Developer</div>
+                <div class="bg-slate-50 rounded-xl p-3 border border-slate-100 border-dashed">
+                    <p class="text-[11px] text-slate-600 leading-tight">
+                        Developed by <span class="font-bold text-slate-900">Shaheel Hassan</span>
+                    </p>
+                    <div class="flex items-center gap-1.5 mt-2 text-[10px] text-rose-500 font-medium">
+                        <i class="fa-solid fa-heart animate-pulse"></i>
+                        <span>Made with Love</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 flex flex-col min-w-0 bg-slate-50 relative">
+
+        <!-- TOOLBAR -->
+        <header class="h-14 border-b border-slate-200 flex items-center justify-between px-6 bg-white shadow-sm z-10">
+            <div class="flex items-center space-x-2">
+                <!-- Device Selector -->
+                <div class="flex bg-slate-100 rounded-lg p-1 items-center relative gap-2 pl-2">
+                    <i class="fa-solid fa-mobile-screen-button text-slate-400"></i>
+                    <select onchange="setViewport(this.value)"
+                        class="bg-transparent text-xs font-semibold text-slate-600 focus:outline-none cursor-pointer py-1 pr-2 appearance-none min-w-[120px]">
+                        <option value="100%">Full Width</option>
+                        <optgroup label="Apple Devices">
+                            <option value="393px">iPhone 14 Pro</option>
+                            <option value="430px">iPhone 14 Pro Max</option>
+                            <option value="375px">iPhone SE</option>
+                            <option value="768px">iPad Mini</option>
+                            <option value="834px">iPad Air</option>
+                            <option value="1024px">iPad Pro 12.9"</option>
+                        </optgroup>
+                        <optgroup label="Android Devices">
+                            <option value="360px">Samsung S22</option>
+                            <option value="412px">Pixel 7</option>
+                            <option value="384px">Samsung Galaxy A51</option>
+                        </optgroup>
+                        <optgroup label="Desktop / Laptop">
+                            <option value="1280px">MacBook Air</option>
+                            <option value="1440px">MacBook Pro 15"</option>
+                            <option value="1920px">1080p Monitor</option>
+                        </optgroup>
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-500">
+                        <i class="fa-solid fa-angle-down text-xs"></i>
+                    </div>
+                </div>
+                <div class="h-6 w-px bg-slate-200 mx-2"></div>
+                <button class="p-2 hover:bg-slate-100 rounded text-slate-500 hover:text-orange-500 transition-colors"
+                    id="toggle-bg" title="Toggle Light/Dark Preview">
+                    <i class="fa-solid fa-sun"></i>
+                </button>
+            </div>
+
+            <div class="flex items-center space-x-3">
+                <button onclick="copyCode()"
+                    class="flex items-center px-4 py-2 text-sm font-medium bg-slate-900 hover:bg-slate-800 text-white rounded-lg shadow-lg shadow-slate-900/10 transition-all active:scale-95">
+                    <i class="fa-solid fa-copy mr-2"></i> Copy Code
+                </button>
+            </div>
+        </header>
+
+        <!-- PREVIEW AREA -->
+        <div class="flex-1 overflow-hidden relative flex flex-col">
+            <div class="flex-1 overflow-auto bg-slate-50 p-8" id="preview-container">
+                <div id="preview-wrapper"
+                    class="preview-bg transition-all duration-300 shadow-xl border border-slate-200 flex items-center justify-center relative rounded-xl mx-auto"
+                    style="width: 100%; min-height: 400px;">
+                    <!-- COMPONENT LIVE PREVIEW -->
+                    <div id="component-preview" class="w-full p-4 flex justify-center">
+                        <!-- Preview renders here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- CODE VIEWER (Bottom Panel) -->
+            <div
+                class="h-72 border border-slate-200 bg-white flex flex-col shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] z-10 rounded-2xl mx-4 mb-4 overflow-hidden">
+                <div
+                    class="flex border-b border-slate-100 px-2 space-x-1 rounded-t-2xl overflow-x-auto bg-white flex-nowrap shrink-0">
+                    <button onclick="setCodeMode('react')" data-mode="react"
+                        class="code-tab shrink-0 px-5 py-3 text-xs font-bold text-slate-500 border-b-2 border-transparent hover:text-slate-700 hover:bg-slate-50 transition-all flex items-center gap-2">
+                        <i class="fa-brands fa-react"></i> React
+                    </button>
+                    <button onclick="setCodeMode('vue')" data-mode="vue"
+                        class="code-tab shrink-0 px-5 py-3 text-xs font-bold text-slate-500 border-b-2 border-transparent hover:text-slate-700 hover:bg-slate-50 transition-all flex items-center gap-2">
+                        <i class="fa-brands fa-vuejs"></i> Vue
+                    </button>
+                    <button onclick="setCodeMode('html')" data-mode="html"
+                        class="code-tab shrink-0 px-5 py-3 text-xs font-bold text-blue-600 border-b-2 border-blue-600 bg-blue-50/50 transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-code"></i> HTML
+                    </button>
+                    <button onclick="setCodeMode('tailwind')" data-mode="tailwind"
+                        class="code-tab shrink-0 px-5 py-3 text-xs font-bold text-slate-500 border-b-2 border-transparent hover:text-slate-700 hover:bg-slate-50 transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-wind"></i> Tailwind
+                    </button>
+                    <button onclick="setCodeMode('bootstrap')" data-mode="bootstrap"
+                        class="code-tab shrink-0 px-5 py-3 text-xs font-bold text-slate-500 border-b-2 border-transparent hover:text-slate-700 hover:bg-slate-50 transition-all flex items-center gap-2">
+                        <i class="fa-brands fa-bootstrap"></i> Bootstrap
+                    </button>
+                </div>
+                <div class="flex-1 relative group bg-[#111827]">
+                    <pre class="w-full h-full p-5 overflow-auto text-xs code-font select-all leading-relaxed"
+                        id="code-output-wrapper"><code class="language-html" id="code-output"></code></pre>
+                    <div class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span
+                            class="text-[10px] uppercase font-bold text-slate-400 border border-slate-700 bg-slate-800 px-2 py-1 rounded shadow-sm">Read
+                            Only</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- PROPERTIES PANEL (Right) -->
+    <aside
+        class="w-80 bg-white border-l border-slate-200 flex flex-col overflow-hidden z-20 shadow-[rgba(0,0,0,0.05)_0px_0px_20px] transition-all">
+        <!-- Header -->
+        <div
+            class="h-14 px-5 border-b border-slate-100 flex items-center justify-between bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-sliders bg-slate-900 text-white p-1.5 rounded-md text-sm"></i>
+                <h2 class="font-bold text-sm text-slate-800 tracking-tight">Properties</h2>
+            </div>
+            <div class="flex items-center gap-2">
+                <button class="text-slate-400 hover:text-slate-600 transition-colors" title="Reset Defaults">
+                    <i class="fa-solid fa-rotate-left"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto custom-scrollbar p-5 space-y-6" id="properties-form">
+
+            <!-- MODULE: LIVE CANVAS TOOLBOX -->
+            <div id="module-live-canvas" class="hidden">
+                <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Builder Toolbox</h3>
+                <p class="text-xs text-slate-500 mb-4">Drag components to the canvas.</p>
+                <div class="space-y-3">
+                    <div class="p-3 bg-white border border-slate-200 rounded-lg shadow-sm cursor-move hover:border-blue-500 flex items-center gap-3 transition-colors group"
+                        draggable="true" ondragstart="drag(event)" data-type="navbar">
+                        <div
+                            class="w-8 h-8 rounded bg-slate-50 flex items-center justify-center text-slate-400 group-hover:text-blue-500 group-hover:bg-blue-50 transition-colors">
+                            <i class="fa-regular fa-compass"></i>
+                        </div>
+                        <span class="text-sm font-medium text-slate-700">Navbar</span>
+                    </div>
+                    <div class="p-3 bg-white border border-slate-200 rounded-lg shadow-sm cursor-move hover:border-blue-500 flex items-center gap-3 transition-colors group"
+                        draggable="true" ondragstart="drag(event)" data-type="hero">
+                        <div
+                            class="w-8 h-8 rounded bg-slate-50 flex items-center justify-center text-slate-400 group-hover:text-blue-500 group-hover:bg-blue-50 transition-colors">
+                            <i class="fa-solid fa-crown"></i>
+                        </div>
+                        <span class="text-sm font-medium text-slate-700">Hero Section</span>
+                    </div>
+                    <div class="p-3 bg-white border border-slate-200 rounded-lg shadow-sm cursor-move hover:border-blue-500 flex items-center gap-3 transition-colors group"
+                        draggable="true" ondragstart="drag(event)" data-type="features">
+                        <div
+                            class="w-8 h-8 rounded bg-slate-50 flex items-center justify-center text-slate-400 group-hover:text-blue-500 group-hover:bg-blue-50 transition-colors">
+                            <i class="fa-solid fa-list-check"></i>
+                        </div>
+                        <span class="text-sm font-medium text-slate-700">Features</span>
+                    </div>
+                    <div class="p-3 bg-white border border-slate-200 rounded-lg shadow-sm cursor-move hover:border-blue-500 flex items-center gap-3 transition-colors group"
+                        draggable="true" ondragstart="drag(event)" data-type="cta">
+                        <div
+                            class="w-8 h-8 rounded bg-slate-50 flex items-center justify-center text-slate-400 group-hover:text-blue-500 group-hover:bg-blue-50 transition-colors">
+                            <i class="fa-solid fa-bullhorn"></i>
+                        </div>
+                        <span class="text-sm font-medium text-slate-700">Call to Action</span>
+                    </div>
+                    <div class="p-3 bg-white border border-slate-200 rounded-lg shadow-sm cursor-move hover:border-blue-500 flex items-center gap-3 transition-colors group"
+                        draggable="true" ondragstart="drag(event)" data-type="pricing">
+                        <div
+                            class="w-8 h-8 rounded bg-slate-50 flex items-center justify-center text-slate-400 group-hover:text-blue-500 group-hover:bg-blue-50 transition-colors">
+                            <i class="fa-solid fa-tags"></i>
+                        </div>
+                        <span class="text-sm font-medium text-slate-700">Pricing</span>
+                    </div>
+                    <div class="p-3 bg-white border border-slate-200 rounded-lg shadow-sm cursor-move hover:border-blue-500 flex items-center gap-3 transition-colors group"
+                        draggable="true" ondragstart="drag(event)" data-type="testimonials">
+                        <div
+                            class="w-8 h-8 rounded bg-slate-50 flex items-center justify-center text-slate-400 group-hover:text-blue-500 group-hover:bg-blue-50 transition-colors">
+                            <i class="fa-regular fa-comments"></i>
+                        </div>
+                        <span class="text-sm font-medium text-slate-700">Testimonials</span>
+                    </div>
+                    <div class="p-3 bg-white border border-slate-200 rounded-lg shadow-sm cursor-move hover:border-blue-500 flex items-center gap-3 transition-colors group"
+                        draggable="true" ondragstart="drag(event)" data-type="team">
+                        <div
+                            class="w-8 h-8 rounded bg-slate-50 flex items-center justify-center text-slate-400 group-hover:text-blue-500 group-hover:bg-blue-50 transition-colors">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <span class="text-sm font-medium text-slate-700">Team</span>
+                    </div>
+                    <div class="p-3 bg-white border border-slate-200 rounded-lg shadow-sm cursor-move hover:border-blue-500 flex items-center gap-3 transition-colors group"
+                        draggable="true" ondragstart="drag(event)" data-type="contact">
+                        <div
+                            class="w-8 h-8 rounded bg-slate-50 flex items-center justify-center text-slate-400 group-hover:text-blue-500 group-hover:bg-blue-50 transition-colors">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <span class="text-sm font-medium text-slate-700">Contact</span>
+                    </div>
+                    <div class="p-3 bg-white border border-slate-200 rounded-lg shadow-sm cursor-move hover:border-blue-500 flex items-center gap-3 transition-colors group"
+                        draggable="true" ondragstart="drag(event)" data-type="faq">
+                        <div
+                            class="w-8 h-8 rounded bg-slate-50 flex items-center justify-center text-slate-400 group-hover:text-blue-500 group-hover:bg-blue-50 transition-colors">
+                            <i class="fa-solid fa-circle-question"></i>
+                        </div>
+                        <span class="text-sm font-medium text-slate-700">FAQ</span>
+                    </div>
+                    <div class="p-3 bg-white border border-slate-200 rounded-lg shadow-sm cursor-move hover:border-blue-500 flex items-center gap-3 transition-colors group"
+                        draggable="true" ondragstart="drag(event)" data-type="footer">
+                        <div
+                            class="w-8 h-8 rounded bg-slate-50 flex items-center justify-center text-slate-400 group-hover:text-blue-500 group-hover:bg-blue-50 transition-colors">
+                            <i class="fa-solid fa-anchor"></i>
+                        </div>
+                        <span class="text-sm font-medium text-slate-700">Footer</span>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-slate-100">
+                    <button onclick="clearCanvas()"
+                        class="w-full py-2 text-xs font-semibold text-red-500 hover:text-red-700 border border-transparent hover:border-red-100 hover:bg-red-50 rounded-lg transition-all mb-3">
+                        <i class="fa-solid fa-trash-can mr-2"></i> Clear Canvas
+                    </button>
+                    <button onclick="exportCanvas()"
+                        class="w-full py-2 text-xs font-semibold text-blue-600 hover:text-blue-800 border border-transparent hover:border-blue-100 hover:bg-blue-50 rounded-lg transition-all">
+                        <i class="fa-solid fa-download mr-2"></i> Export HTML
+                    </button>
+                </div>
+            </div>
+
+            <!-- MODULE: BUTTON -->
+            <div id="module-button">
+                <!-- PRESETS -->
+                <div class="mb-6 p-4 bg-slate-50 rounded-xl border border-slate-100 shadow-sm">
+                    <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Styles Presets
+                    </h3>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="applyPreset('primary')"
+                            class="px-3 py-2 text-xs font-semibold bg-blue-600 text-white rounded-lg shadow-sm hover:bg-blue-700 transition-all active:scale-95">Primary</button>
+                        <button onclick="applyPreset('secondary')"
+                            class="px-3 py-2 text-xs font-semibold bg-slate-900 text-white rounded-lg shadow-sm hover:bg-slate-800 transition-all active:scale-95">Secondary</button>
+                        <button onclick="applyPreset('outline')"
+                            class="px-3 py-2 text-xs font-semibold bg-white border border-slate-200 text-slate-700 rounded-lg shadow-sm hover:bg-slate-50 transition-all active:scale-95">Outline</button>
+                        <button onclick="applyPreset('success')"
+                            class="px-3 py-2 text-xs font-semibold bg-emerald-500 text-white rounded-lg shadow-sm hover:bg-emerald-600 transition-all active:scale-95">Green</button>
+                    </div>
+                </div>
+
+                <!-- 1. CONTENT SECTION -->
+                <section class="space-y-4">
+                    <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Content</h3>
+
+                    <div class="space-y-3">
+                        <div class="group">
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Label
+                                Text</label>
+                            <div class="relative">
+                                <input type="text" id="prop-text" value="Get Started"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all font-medium"
+                                    oninput="updateComponent()">
+                                <i
+                                    class="fa-solid fa-font absolute right-3 top-2.5 text-slate-400 pointer-events-none"></i>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Icon
+                                    Class</label>
+                                <input type="text" id="prop-icon" placeholder="fa-solid fa-rocket"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all"
+                                    oninput="updateComponent()">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">HTML
+                                    ID</label>
+                                <input type="text" id="prop-id" placeholder="button-1"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all"
+                                    oninput="updateComponent()">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Button
+                                Type</label>
+                            <div class="bg-slate-100 p-1 rounded-lg flex segmented-control-container"
+                                data-target="prop-type">
+                                <button
+                                    class="flex-1 py-1 px-2 text-xs rounded-md transition-all text-slate-500 hover:text-slate-700"
+                                    data-value="button" onclick="setSegment(this)">Btn</button>
+                                <button
+                                    class="flex-1 py-1 px-2 text-xs rounded-md transition-all text-slate-500 hover:text-slate-700"
+                                    data-value="submit" onclick="setSegment(this)">Submit</button>
+                                <button
+                                    class="flex-1 py-1 px-2 text-xs rounded-md transition-all text-slate-500 hover:text-slate-700"
+                                    data-value="reset" onclick="setSegment(this)">Reset</button>
+                            </div>
+                            <select id="prop-type" class="hidden" onchange="updateComponent()">
+                                <option value="button" selected>Button</option>
+                                <option value="submit">Submit</option>
+                                <option value="reset">Reset</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- MODULE: CARD -->
+            <div id="module-card" class="hidden">
+                <section class="space-y-4">
+                    <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Card Content</h3>
+
+                    <div class="space-y-3">
+                        <!-- Image -->
+                        <!-- Image -->
+                        <div class="border border-slate-100 rounded-lg p-3 bg-slate-50/50">
+                            <label class="flex items-center justify-between cursor-pointer group mb-2">
+                                <span class="text-xs font-semibold text-slate-600">Show Image</span>
+                                <input type="checkbox" id="card-show-image" checked class="accent-blue-600"
+                                    onchange="updateComponent()">
+                            </label>
+
+                            <div id="image-controls" class="space-y-3">
+                                <input type="text" id="card-image-url"
+                                    value="https://images.unsplash.com/photo-1620121692023-eb3a3b0b32e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                    class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-800 mb-1"
+                                    placeholder="Image URL" oninput="updateComponent()">
+
+                                <!-- Height & Fit -->
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div>
+                                        <label class="block text-[10px] font-bold text-slate-400 mb-1">Height</label>
+                                        <select id="card-img-height"
+                                            class="w-full bg-white text-xs border border-slate-200 rounded px-2 py-1.5"
+                                            onchange="updateComponent()">
+                                            <option value="h-32">Small (128px)</option>
+                                            <option value="h-48" selected>Medium (192px)</option>
+                                            <option value="h-64">Large (256px)</option>
+                                            <option value="h-96">X-Large (384px)</option>
+                                            <option value="h-auto">Auto</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-bold text-slate-400 mb-1">Object
+                                            Fit</label>
+                                        <select id="card-img-fit"
+                                            class="w-full bg-white text-xs border border-slate-200 rounded px-2 py-1.5"
+                                            onchange="updateComponent()">
+                                            <option value="object-cover" selected>Cover</option>
+                                            <option value="object-contain">Contain</option>
+                                            <option value="object-fill">Fill</option>
+                                            <option value="object-scale-down">Scale Down</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Alignment (Position) -->
+                                <div>
+                                    <label class="block text-[10px] font-bold text-slate-400 mb-1">Alignment</label>
+                                    <select id="card-img-pos"
+                                        class="w-full bg-white text-xs border border-slate-200 rounded px-2 py-1.5"
+                                        onchange="updateComponent()">
+                                        <option value="object-center" selected>Center</option>
+                                        <option value="object-top">Top</option>
+                                        <option value="object-bottom">Bottom</option>
+                                        <option value="object-left">Left</option>
+                                        <option value="object-right">Right</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Badge -->
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Badge
+                                Text</label>
+                            <input type="text" id="card-badge" value="New"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-blue-500 transition-all font-medium"
+                                oninput="updateComponent()">
+                        </div>
+
+                        <!-- Title -->
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Title</label>
+                            <input type="text" id="card-title" value="Amazing Product"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-bold focus:outline-none focus:border-blue-500"
+                                oninput="updateComponent()">
+                        </div>
+
+                        <!-- Description -->
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Description</label>
+                            <textarea id="card-desc" rows="3"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-600 focus:outline-none focus:border-blue-500 resize-none"
+                                oninput="updateComponent()">Elevate your workflow with our premium components, designed for speed and beauty.</textarea>
+                        </div>
+
+                        <!-- Button -->
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Action
+                                Button</label>
+                            <input type="text" id="card-btn-text" value="Learn More"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                oninput="updateComponent()">
+                        </div>
+                    </div>
+                </section>
+
+                <div class="h-px bg-slate-100 w-full my-4"></div>
+
+                <section class="space-y-4">
+                    <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Grid / List
+                        Layout
+                    </h3>
+
+                    <div class="space-y-3">
+                        <!-- Card Quantity -->
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Number of
+                                Cards</label>
+                            <div class="flex items-center gap-3">
+                                <input type="range" id="card-count" min="1" max="12" step="1" value="3"
+                                    class="flex-1 accent-blue-600 cursor-pointer"
+                                    oninput="document.getElementById('val-card-count').innerText = this.value; updateComponent()">
+                                <span class="text-xs font-bold text-slate-600 w-4" id="val-card-count">3</span>
+                            </div>
+                        </div>
+
+                        <!-- Grid Columns -->
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Columns
+                                (Horizontal)</label>
+                            <div class="flex items-center gap-3">
+                                <input type="range" id="card-cols" min="1" max="5" step="1" value="3"
+                                    class="flex-1 accent-blue-600 cursor-pointer"
+                                    oninput="document.getElementById('val-card-cols').innerText = this.value; updateComponent()">
+                                <span class="text-xs font-bold text-slate-600 w-4" id="val-card-cols">3</span>
+                            </div>
+                        </div>
+
+                        <!-- Gap -->
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Gap</label>
+                            <div class="flex items-center gap-3">
+                                <input type="range" id="card-gap" min="0" max="12" step="1" value="6"
+                                    class="flex-1 accent-blue-600 cursor-pointer"
+                                    oninput="document.getElementById('val-card-gap').innerText = this.value; updateComponent()">
+                                <span class="text-xs font-bold text-slate-600 w-4" id="val-card-gap">6</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- MODULE: INPUT -->
+            <div id="module-input" class="hidden">
+                <section class="space-y-4">
+                    <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Input
+                        Configuration
+                    </h3>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Label</label>
+                            <input type="text" id="input-label" value="Email Address"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                oninput="updateComponent()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Type</label>
+                            <select id="input-type"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                onchange="updateComponent()">
+                                <option value="text" selected>Text</option>
+                                <option value="email">Email</option>
+                                <option value="password">Password</option>
+                                <option value="number">Number</option>
+                                <option value="search">Search</option>
+                                <option value="tel">Tel</option>
+                                <option value="date">Date</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Placeholder</label>
+                            <input type="text" id="input-placeholder" value="name@example.com"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                oninput="updateComponent()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Helper
+                                Text</label>
+                            <input type="text" id="input-helper" value="We'll never share your email."
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                oninput="updateComponent()">
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- MODULE: BACKGROUND -->
+            <div id="module-background" class="hidden">
+                <section class="space-y-4">
+                    <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Background
+                        Patterns
+                    </h3>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Pattern
+                                Type</label>
+                            <select id="bg-pattern"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                onchange="updateComponent()">
+                                <option value="grid">Grid Lines</option>
+                                <option value="dots">Dots</option>
+                                <option value="mesh">Mesh Gradient</option>
+                                <option value="beams">Beams</option>
+                                <option value="gradient">Pure Gradient</option>
+                            </select>
+                        </div>
+
+                        <div class="p-3 bg-blue-50 rounded-lg border border-blue-100">
+                            <p class="text-[10px] text-blue-600 font-medium flex gap-2">
+                                <i class="fa-solid fa-circle-info mt-0.5"></i>
+                                This module generates a full-page or container background snippet.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- MODULE: SPINNER -->
+            <div id="module-spinner" class="hidden">
+                <section class="space-y-4">
+                    <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Spinner
+                        Configuration
+                    </h3>
+
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Animation
+                                Type</label>
+                            <select id="spinner-type"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                onchange="updateComponent()">
+                                <option value="border">Circle Border</option>
+                                <option value="notch">Notch Circle</option>
+                                <option value="dots">Dots (Pulse)</option>
+                                <option value="ping">Ping Effect</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Size</label>
+                            <div class="bg-slate-100 p-1 rounded-lg flex segmented-control-container"
+                                data-target="spinner-size">
+                                <button class="flex-1 py-1.5 text-xs rounded-md transition-all" data-value="sm"
+                                    onclick="setSegment(this)">S</button>
+                                <button class="flex-1 py-1.5 text-xs rounded-md transition-all" data-value="md"
+                                    onclick="setSegment(this)">M</button>
+                                <button class="flex-1 py-1.5 text-xs rounded-md transition-all" data-value="lg"
+                                    onclick="setSegment(this)">L</button>
+                                <button class="flex-1 py-1.5 text-xs rounded-md transition-all" data-value="xl"
+                                    onclick="setSegment(this)">XL</button>
+                            </div>
+                            <select id="spinner-size" class="hidden" onchange="updateComponent()">
+                                <option value="sm">Small</option>
+                                <option value="md" selected>Medium</option>
+                                <option value="lg">Large</option>
+                                <option value="xl">X-Large</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Label
+                                (Optional)</label>
+                            <input type="text" id="spinner-label" value="" placeholder="e.g. Loading..."
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                oninput="updateComponent()">
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- MODULE: FORM -->
+            <div id="module-form" class="hidden">
+                <section class="space-y-4">
+                    <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Form
+                        Configuration
+                    </h3>
+
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Field
+                                Type</label>
+                            <select id="form-type"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                onchange="updateComponent()">
+                                <option value="input">Input (Text)</option>
+                                <option value="email">Input (Email)</option>
+                                <option value="password">Input (Password)</option>
+                                <option value="textarea">Textarea</option>
+                                <option value="select">Select Dropdown</option>
+                                <option value="checkbox">Checkbox</option>
+                                <option value="radio">Radio Group</option>
+                                <option value="toggle">Toggle Switch</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Label</label>
+                                <input type="text" id="form-label" value="Email Address"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                    oninput="updateComponent()">
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Placeholder</label>
+                                <input type="text" id="form-placeholder" value="name@example.com"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                    oninput="updateComponent()">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Helper
+                                Text</label>
+                            <input type="text" id="form-helper" value="We'll never share your email."
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                oninput="updateComponent()">
+                        </div>
+
+                        <div class="flex items-center gap-4 pt-1">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" id="form-required" class="accent-blue-600 rounded w-3 h-3"
+                                    onchange="updateComponent()">
+                                <span class="text-xs font-semibold text-slate-600">Required</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" id="form-disabled" class="accent-blue-600 rounded w-3 h-3"
+                                    onchange="updateComponent()">
+                                <span class="text-xs font-semibold text-slate-600">Disabled</span>
+                            </label>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">State</label>
+                            <div class="bg-slate-100 p-1 rounded-lg flex segmented-control-container"
+                                data-target="form-state">
+                                <button class="flex-1 py-1.5 text-xs rounded-md transition-all" data-value="normal"
+                                    onclick="setSegment(this)">Normal</button>
+                                <button class="flex-1 py-1.5 text-xs rounded-md transition-all text-red-500 font-medium"
+                                    data-value="error" onclick="setSegment(this)">Error</button>
+                                <button
+                                    class="flex-1 py-1.5 text-xs rounded-md transition-all text-green-600 font-medium"
+                                    data-value="success" onclick="setSegment(this)">Success</button>
+                            </div>
+                            <select id="form-state" class="hidden" onchange="updateComponent()">
+                                <option value="normal" selected>Normal</option>
+                                <option value="error">Error</option>
+                                <option value="success">Success</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Icon Class
+                                (Optional)</label>
+                            <input type="text" id="form-icon" value="fa-envelope" placeholder="e.g. fa-user"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                oninput="updateComponent()">
+                            <p class="text-[10px] text-slate-400 mt-1">FontAwesome class (e.g. fa-user). Only for
+                                Input
+                                types.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- MODULE: ALERT -->
+            <div id="module-alert" class="hidden">
+                <section class="space-y-4">
+                    <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Alert
+                        Configuration
+                    </h3>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Alert
+                                Type</label>
+                            <select id="alert-type"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                onchange="updateComponent()">
+                                <option value="info">Info</option>
+                                <option value="success">Success</option>
+                                <option value="warning">Warning</option>
+                                <option value="error">Error</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Style</label>
+                            <div class="bg-slate-100 p-1 rounded-lg flex segmented-control-container"
+                                data-target="alert-style">
+                                <button class="flex-1 py-1.5 text-xs rounded-md transition-all font-medium"
+                                    data-value="light" onclick="setSegment(this)">Light</button>
+                                <button class="flex-1 py-1.5 text-xs rounded-md transition-all font-medium"
+                                    data-value="solid" onclick="setSegment(this)">Solid</button>
+                                <button class="flex-1 py-1.5 text-xs rounded-md transition-all font-medium"
+                                    data-value="border" onclick="setSegment(this)">Border</button>
+                            </div>
+                            <select id="alert-style" class="hidden" onchange="updateComponent()">
+                                <option value="light" selected>Light</option>
+                                <option value="solid">Solid</option>
+                                <option value="border">Border</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Title</label>
+                            <input type="text" id="alert-title" value="Attention needed"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                oninput="updateComponent()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Message</label>
+                            <textarea id="alert-message" rows="2"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                oninput="updateComponent()">You have no credits left. Upgrade to continue.</textarea>
+                        </div>
+                        <div class="flex items-center gap-2 pt-1">
+                            <input type="checkbox" id="alert-dismiss" class="accent-blue-600 rounded w-3 h-3"
+                                onchange="updateComponent()">
+                            <span class="text-xs font-semibold text-slate-600">Dismissible</span>
+                            <input type="checkbox" id="alert-icon" class="accent-blue-600 rounded w-3 h-3 ml-4" checked
+                                onchange="updateComponent()">
+                            <span class="text-xs font-semibold text-slate-600">Show Icon</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- MODULE: AVATAR -->
+            <div id="module-avatar" class="hidden">
+                <section class="space-y-4">
+                    <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Avatar
+                        Configuration
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Size</label>
+                                <select id="avatar-size"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                    onchange="updateComponent()">
+                                    <option value="xs">XS</option>
+                                    <option value="sm">Small</option>
+                                    <option value="md" selected>Medium</option>
+                                    <option value="lg">Large</option>
+                                    <option value="xl">XL</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Shape</label>
+                                <select id="avatar-shape"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                    onchange="updateComponent()">
+                                    <option value="circle">Circle</option>
+                                    <option value="rounded">Rounded</option>
+                                    <option value="square">Square</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Status
+                                Indicator</label>
+                            <div class="bg-slate-100 p-1 rounded-lg flex segmented-control-container"
+                                data-target="avatar-status">
+                                <button class="flex-1 py-1.5 text-xs rounded-md transition-all font-medium"
+                                    data-value="none" onclick="setSegment(this)">None</button>
+                                <button
+                                    class="flex-1 py-1.5 text-xs rounded-md transition-all font-medium text-green-600"
+                                    data-value="online" onclick="setSegment(this)">On</button>
+                                <button
+                                    class="flex-1 py-1.5 text-xs rounded-md transition-all font-medium text-slate-500"
+                                    data-value="offline" onclick="setSegment(this)">Off</button>
+                                <button class="flex-1 py-1.5 text-xs rounded-md transition-all font-medium text-red-500"
+                                    data-value="busy" onclick="setSegment(this)">Busy</button>
+                            </div>
+                            <select id="avatar-status" class="hidden" onchange="updateComponent()">
+                                <option value="none" selected>None</option>
+                                <option value="online">Online</option>
+                                <option value="offline">Offline</option>
+                                <option value="busy">Busy</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Image
+                                URL</label>
+                            <input type="text" id="avatar-src"
+                                value="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                oninput="updateComponent()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Initials
+                                (Fallback)</label>
+                            <input type="text" id="avatar-initials" value="JD"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                oninput="updateComponent()">
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- MODULE: BADGE -->
+            <div id="module-badge" class="hidden">
+                <section class="space-y-4">
+                    <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Badge
+                        Configuration
+                    </h3>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Text</label>
+                            <input type="text" id="badge-text" value="New Feature"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                oninput="updateComponent()">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Color</label>
+                                <select id="badge-color"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                    onchange="updateComponent()">
+                                    <option value="blue">Blue</option>
+                                    <option value="gray">Gray</option>
+                                    <option value="red">Red</option>
+                                    <option value="green">Green</option>
+                                    <option value="yellow">Yellow</option>
+                                    <option value="indigo">Indigo</option>
+                                    <option value="purple">Purple</option>
+                                    <option value="pink">Pink</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Size</label>
+                                <select id="badge-size"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                    onchange="updateComponent()">
+                                    <option value="sm">Small</option>
+                                    <option value="md" selected>Medium</option>
+                                    <option value="lg">Large</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Shape</label>
+                            <div class="bg-slate-100 p-1 rounded-lg flex segmented-control-container"
+                                data-target="badge-shape">
+                                <button class="flex-1 py-1.5 text-xs rounded-md transition-all font-medium"
+                                    data-value="rounded" onclick="setSegment(this)">Rounded</button>
+                                <button class="flex-1 py-1.5 text-xs rounded-md transition-all font-medium"
+                                    data-value="pill" onclick="setSegment(this)">Pill</button>
+                            </div>
+                            <select id="badge-shape" class="hidden" onchange="updateComponent()">
+                                <option value="rounded" selected>Rounded</option>
+                                <option value="pill">Pill</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center gap-2 pt-1">
+                            <input type="checkbox" id="badge-dot" class="accent-blue-600 rounded w-3 h-3"
+                                onchange="updateComponent()">
+                            <span class="text-xs font-semibold text-slate-600">With Dot</span>
+                            <input type="checkbox" id="badge-remove" class="accent-blue-600 rounded w-3 h-3 ml-4"
+                                onchange="updateComponent()">
+                            <span class="text-xs font-semibold text-slate-600">Removable</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- MODULE: PROGRESS -->
+            <div id="module-progress" class="hidden">
+                <section class="space-y-4">
+                    <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Progress Bar</h3>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-2 ml-0.5 flex justify-between">
+                                <span>Percentage</span>
+                                <span class="text-xs font-normal text-slate-400"><span
+                                        id="val-progress">45</span>%</span>
+                            </label>
+                            <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-xl border border-slate-100">
+                                <input type="range" id="progress-value" min="0" max="100" step="1" value="45"
+                                    class="w-full accent-blue-600 cursor-pointer"
+                                    oninput="document.getElementById('val-progress').innerText = this.value; updateComponent()">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Color</label>
+                                <select id="progress-color"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                    onchange="updateComponent()">
+                                    <option value="blue">Blue</option>
+                                    <option value="green">Green</option>
+                                    <option value="red">Red</option>
+                                    <option value="yellow">Yellow</option>
+                                    <option value="indigo">Indigo</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Height</label>
+                                <select id="progress-height"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                    onchange="updateComponent()">
+                                    <option value="xs">XS</option>
+                                    <option value="sm">Small</option>
+                                    <option value="md" selected>Medium</option>
+                                    <option value="lg">Large</option>
+                                    <option value="xl">XL</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-4 pt-1">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" id="progress-striped" class="accent-blue-600 rounded w-3 h-3"
+                                    onchange="updateComponent()">
+                                <span class="text-xs font-semibold text-slate-600">Striped</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" id="progress-animated" class="accent-blue-600 rounded w-3 h-3"
+                                    onchange="updateComponent()">
+                                <span class="text-xs font-semibold text-slate-600">Animated</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" id="progress-label" class="accent-blue-600 rounded w-3 h-3"
+                                    onchange="updateComponent()">
+                                <span class="text-xs font-semibold text-slate-600">Show Label</span>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- MODULE: MODAL -->
+            <div id="module-modal" class="hidden">
+                <section class="space-y-4">
+                    <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Modal Dialog</h3>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Title</label>
+                            <input type="text" id="modal-title" value="Payment Successful"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                oninput="updateComponent()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Body
+                                Text</label>
+                            <textarea id="modal-body" rows="2"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                oninput="updateComponent()">Your payment has been successfully processed. We have sent you an email with all the details of your order.</textarea>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Size</label>
+                                <select id="modal-size"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                    onchange="updateComponent()">
+                                    <option value="sm">Small</option>
+                                    <option value="md" selected>Medium</option>
+                                    <option value="lg">Large</option>
+                                    <option value="xl">XL</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Action
+                                    Button</label>
+                                <input type="text" id="modal-action" value="Got it, thanks!"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                    oninput="updateComponent()">
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 pt-1">
+                            <input type="checkbox" id="modal-close" class="accent-blue-600 rounded w-3 h-3" checked
+                                onchange="updateComponent()">
+                            <span class="text-xs font-semibold text-slate-600">Close Icon</span>
+                            <input type="checkbox" id="modal-overlay" class="accent-blue-600 rounded w-3 h-3" checked
+                                onchange="updateComponent()">
+                            <span class="text-xs font-semibold text-slate-600">Dark Overlay</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- MODULE: BREADCRUMB -->
+            <div id="module-breadcrumb" class="hidden">
+                <section class="space-y-4">
+                    <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Breadcrumb</h3>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Items (comma
+                                separated)</label>
+                            <input type="text" id="breadcrumb-items" value="Home, Projects, UIMAX, Settings"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                oninput="updateComponent()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Separator</label>
+                            <div class="bg-slate-100 p-1 rounded-lg flex segmented-control-container"
+                                data-target="breadcrumb-sep">
+                                <button class="flex-1 py-1.5 text-xs rounded-md transition-all font-medium"
+                                    data-value="slash" onclick="setSegment(this)">/</button>
+                                <button class="flex-1 py-1.5 text-xs rounded-md transition-all font-medium"
+                                    data-value="chevron" onclick="setSegment(this)">></button>
+                                <button class="flex-1 py-1.5 text-xs rounded-md transition-all font-medium"
+                                    data-value="arrow" onclick="setSegment(this)">-></button>
+                            </div>
+                            <select id="breadcrumb-sep" class="hidden" onchange="updateComponent()">
+                                <option value="slash" selected>Slash</option>
+                                <option value="chevron">Chevron</option>
+                                <option value="arrow">Arrow</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Style</label>
+                            <select id="breadcrumb-style"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                onchange="updateComponent()">
+                                <option value="simple">Simple Text</option>
+                                <option value="contained">Contained (Background)</option>
+                                <option value="underline">Underline Links</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- MODULE: NAVBAR -->
+            <div id="module-navbar" class="hidden">
+                <section class="space-y-4">
+                    <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Navbar
+                        Configuration
+                    </h3>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Logo
+                                Text</label>
+                            <input type="text" id="navbar-logo" value="UIMAX"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                oninput="updateComponent()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Links (comma
+                                separated)</label>
+                            <input type="text" id="navbar-links" value="Product, Features, Marketplace, Company"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                oninput="updateComponent()">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">CTA
+                                    Button</label>
+                                <input type="text" id="navbar-cta" value="Log in"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                    oninput="updateComponent()">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Style</label>
+                                <select id="navbar-style"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                    onchange="updateComponent()">
+                                    <option value="simple" selected>Simple</option>
+                                    <option value="centered">Centered</option>
+                                    <option value="dark">Dark</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- MODULE: HERO -->
+            <div id="module-hero" class="hidden">
+                <section class="space-y-4">
+                    <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Hero
+                        Configuration
+                    </h3>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Headline</label>
+                            <input type="text" id="hero-headline" value="Data to enrich your online business"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                oninput="updateComponent()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Subtitle</label>
+                            <textarea id="hero-sub" rows="2"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                oninput="updateComponent()">Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem cupidatat commodo. Elit sunt amet fugiat veniam occaecat fugi.</textarea>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Primary
+                                    Btn</label>
+                                <input type="text" id="hero-btn1" value="Get started"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                    oninput="updateComponent()">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Secondary
+                                    Btn</label>
+                                <input type="text" id="hero-btn2" value="Live demo"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                    oninput="updateComponent()">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Layout</label>
+                            <select id="hero-layout"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                onchange="updateComponent()">
+                                <option value="center" selected>Centered</option>
+                                <option value="split">Split (Image Right)</option>
+                                <option value="left">Left Aligned</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- MODULE: FOOTER -->
+            <div id="module-footer" class="hidden">
+                <section class="space-y-4">
+                    <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Footer
+                        Configuration
+                    </h3>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Copyright
+                                Text</label>
+                            <input type="text" id="footer-copy" value="© 2024 UIMAX Inc. All rights reserved."
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                oninput="updateComponent()">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Style</label>
+                                <select id="footer-style"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500"
+                                    onchange="updateComponent()">
+                                    <option value="simple" selected>Simple</option>
+                                    <option value="columns">4 Columns</option>
+                                    <option value="dark">Dark Mode</option>
+                                </select>
+                            </div>
+                            <div class="flex items-end pb-2">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" id="footer-social" class="accent-blue-600 rounded w-3 h-3"
+                                        checked onchange="updateComponent()">
+                                    <span class="text-xs font-semibold text-slate-600">Show Social</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="h-px bg-slate-100 w-full"></div>
+
+            <!-- 2. LAYOUT SECTION -->
+            <section id="section-layout" class="space-y-4">
+                <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Layout & Sizing</h3>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-2 ml-0.5 flex justify-between">
+                        <span>Padding</span>
+                        <span class="text-xs font-normal text-slate-400">X: <span id="val-px">6</span> • Y: <span
+                                id="val-py">3</span></span>
+                    </label>
+                    <div class="space-y-3 p-3 bg-slate-50 rounded-xl border border-slate-100">
+                        <div class="flex items-center gap-3">
+                            <span class="text-[10px] font-bold text-slate-400 w-4">W</span>
+                            <input type="range" id="prop-px" min="0" max="12" step="1" value="6"
+                                class="flex-1 accent-blue-600 cursor-pointer"
+                                oninput="document.getElementById('val-px').innerText = this.value; updateComponent()">
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-[10px] font-bold text-slate-400 w-4">H</span>
+                            <input type="range" id="prop-py" min="0" max="8" step="0.5" value="3"
+                                class="flex-1 accent-blue-600 cursor-pointer"
+                                oninput="document.getElementById('val-py').innerText = this.value; updateComponent()">
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Width Mode</label>
+                    <div class="bg-slate-100 p-1 rounded-lg flex segmented-control-container" data-target="prop-width">
+                        <button class="flex-1 py-1.5 text-xs rounded-md transition-all" data-value="w-auto"
+                            onclick="setSegment(this)">Auto</button>
+                        <button class="flex-1 py-1.5 text-xs rounded-md transition-all" data-value="w-full"
+                            onclick="setSegment(this)">Full</button>
+                        <button class="flex-1 py-1.5 text-xs rounded-md transition-all" data-value="w-32"
+                            onclick="setSegment(this)">Fixed</button>
+                    </div>
+                    <select id="prop-width" class="hidden" onchange="updateComponent()">
+                        <option value="w-auto" selected>Auto</option>
+                        <option value="w-full">Full</option>
+                        <option value="w-32">Fixed (sm)</option>
+                    </select>
+                </div>
+            </section>
+
+            <div class="h-px bg-slate-100 w-full"></div>
+
+            <!-- 3. TYPOGRAPHY SECTION -->
+            <section id="section-typography" class="space-y-4">
+                <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Typography</h3>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Font Family</label>
+                        <div class="bg-slate-100 p-1 rounded-lg flex segmented-control-container"
+                            data-target="prop-font">
+                            <button class="flex-1 py-1.5 text-xs rounded-md transition-all font-sans"
+                                data-value="font-sans" onclick="setSegment(this)">Aa</button>
+                            <button class="flex-1 py-1.5 text-xs rounded-md transition-all font-serif"
+                                data-value="font-serif" onclick="setSegment(this)">Aa</button>
+                            <button class="flex-1 py-1.5 text-xs rounded-md transition-all font-mono"
+                                data-value="font-mono" onclick="setSegment(this)">Aa</button>
+                        </div>
+                        <select id="prop-font" class="hidden" onchange="updateComponent()">
+                            <option value="font-sans" selected>Sans</option>
+                            <option value="font-serif">Serif</option>
+                            <option value="font-mono">Mono</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Weight</label>
+                        <div class="bg-slate-100 p-1 rounded-lg flex segmented-control-container"
+                            data-target="prop-font-weight">
+                            <button class="flex-1 py-1.5 text-xs rounded-md transition-all font-normal"
+                                data-value="font-normal" onclick="setSegment(this)">R</button>
+                            <button class="flex-1 py-1.5 text-xs rounded-md transition-all font-medium"
+                                data-value="font-medium" onclick="setSegment(this)">M</button>
+                            <button class="flex-1 py-1.5 text-xs rounded-md transition-all font-bold"
+                                data-value="font-bold" onclick="setSegment(this)">B</button>
+                        </div>
+                        <select id="prop-font-weight" class="hidden" onchange="updateComponent()">
+                            <option value="font-normal">Regular</option>
+                            <option value="font-medium" selected>Medium</option>
+                            <option value="font-bold">Bold</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Text Size</label>
+                    <div class="bg-slate-100 p-1 rounded-lg flex segmented-control-container"
+                        data-target="prop-text-size">
+                        <button class="flex-1 py-1.5 text-xs rounded-md transition-all" data-value="text-xs"
+                            onclick="setSegment(this)">XS</button>
+                        <button class="flex-1 py-1.5 text-xs rounded-md transition-all" data-value="text-sm"
+                            onclick="setSegment(this)">SM</button>
+                        <button class="flex-1 py-1.5 text-xs rounded-md transition-all" data-value="text-base"
+                            onclick="setSegment(this)">Base</button>
+                        <button class="flex-1 py-1.5 text-xs rounded-md transition-all" data-value="text-lg"
+                            onclick="setSegment(this)">LG</button>
+                    </div>
+                    <select id="prop-text-size" class="hidden" onchange="updateComponent()">
+                        <option value="text-xs">XS</option>
+                        <option value="text-sm">SM</option>
+                        <option value="text-base" selected>Base</option>
+                        <option value="text-lg">LG</option>
+                    </select>
+
+                    <!-- Hidden Tracking Select (keeping it but maybe simplifying UI by removing controls for it unless specifically requested, to keep it clean. Wait, I should keep capability.) -->
+                    <!-- I'll add a simplified tracking control -->
+                    <div class="mt-3 hidden">
+                        <select id="prop-tracking" onchange="updateComponent()">
+                            <option value="tracking-normal" selected>Normal</option>
+                            <option value="tracking-wide">Wide</option>
+                            <option value="tracking-wider">Wider</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Alignment -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Alignment</label>
+                    <div class="bg-slate-100 p-1 rounded-lg flex segmented-control-container"
+                        data-target="prop-text-align">
+                        <button class="flex-1 py-1.5 text-xs rounded-md transition-all" data-value="text-left"
+                            onclick="setSegment(this)">
+                            <i class="fa-solid fa-align-left"></i>
+                        </button>
+                        <button class="flex-1 py-1.5 text-xs rounded-md transition-all" data-value="text-center"
+                            onclick="setSegment(this)">
+                            <i class="fa-solid fa-align-center"></i>
+                        </button>
+                        <button class="flex-1 py-1.5 text-xs rounded-md transition-all" data-value="text-right"
+                            onclick="setSegment(this)">
+                            <i class="fa-solid fa-align-right"></i>
+                        </button>
+                    </div>
+                    <select id="prop-text-align" class="hidden" onchange="updateComponent()">
+                        <option value="text-left">Left</option>
+                        <option value="text-center" selected>Center</option>
+                        <option value="text-right">Right</option>
+                    </select>
+                </div>
+
+                <div class="flex items-center justify-between p-2 rounded-lg border border-slate-100 bg-slate-50">
+                    <span class="text-xs font-semibold text-slate-600">Text Color</span>
+                    <div class="flex items-center gap-2">
+                        <input type="text" id="prop-text-color-hex" value="#ffffff"
+                            class="w-20 text-xs font-mono bg-white border border-slate-200 rounded px-2 py-1 text-center"
+                            oninput="document.getElementById('prop-text-color').value = this.value; updateComponent()">
+                        <input type="color" id="prop-text-color" value="#ffffff"
+                            class="h-6 w-6 rounded-full overflow-hidden cursor-pointer border-0 p-0"
+                            oninput="document.getElementById('prop-text-color-hex').value = this.value; updateComponent()">
+                    </div>
+                </div>
+            </section>
+
+            <div class="h-px bg-slate-100 w-full"></div>
+
+            <!-- 4. VISUAL STYLE -->
+            <section id="section-appearance" class="space-y-4">
+                <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Appearance</h3>
+
+                <!-- Gradient Toggle -->
+                <label class="flex items-center justify-between cursor-pointer group">
+                    <span
+                        class="text-xs font-semibold text-slate-600 group-hover:text-blue-600 transition-colors">Enable
+                        Gradient</span>
+                    <div class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="prop-use-gradient" value="" class="sr-only peer"
+                            onchange="updateComponent()">
+                        <div
+                            class="w-9 h-5 bg-slate-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-blue-100 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600">
+                        </div>
+                    </div>
+                </label>
+
+                <!-- Solid Color -->
+                <div id="solid-bg-input">
+                    <div class="flex items-center justify-between p-2 rounded-lg border border-slate-100 bg-slate-50">
+                        <span class="text-xs font-semibold text-slate-600">Background</span>
+                        <div class="flex items-center gap-2">
+                            <input type="text" id="prop-bg-color-text" value="#3b82f6"
+                                class="w-20 text-xs font-mono bg-white border border-slate-200 rounded px-2 py-1 text-center"
+                                oninput="document.getElementById('prop-bg-color').value = this.value; updateComponent()">
+                            <input type="color" id="prop-bg-color" value="#3b82f6"
+                                class="h-6 w-6 rounded-full overflow-hidden cursor-pointer border-0 p-0"
+                                oninput="document.getElementById('prop-bg-color-text').value = this.value; updateComponent()">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gradient Inputs -->
+                <div id="gradient-bg-input" class="hidden space-y-2">
+                    <!-- Direction -->
+                    <div class="pb-1">
+                        <label class="block text-xs font-semibold text-slate-600 mb-1 ml-0.5">Direction</label>
+                        <select id="prop-gradient-dir"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs text-slate-700 outline-none focus:border-blue-500"
+                            onchange="updateComponent()">
+                            <option value="to-r" selected>Right (&rarr;)</option>
+                            <option value="to-l">Left (&larr;)</option>
+                            <option value="to-t">Top (&uarr;)</option>
+                            <option value="to-b">Bottom (&darr;)</option>
+                            <option value="to-tr">Top Right (&nearr;)</option>
+                            <option value="to-tl">Top Left (&nwarr;)</option>
+                            <option value="to-br">Bottom Right (&searr;)</option>
+                            <option value="to-bl">Bottom Left (&swarr;)</option>
+                        </select>
+                    </div>
+
+                    <div class="flex items-center justify-between p-2 rounded-lg border border-slate-100 bg-slate-50">
+                        <span class="text-xs font-semibold text-slate-600">From</span>
+                        <div class="flex items-center gap-2">
+                            <input type="color" id="prop-gradient-from" value="#3b82f6"
+                                class="h-6 w-6 rounded-full overflow-hidden border-0 p-0 cursor-pointer"
+                                oninput="updateComponent()">
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <div class="flex items-center justify-between px-1">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase">Middle Color</span>
+                            <input type="checkbox" id="prop-use-via" class="accent-blue-600 w-3 h-3 cursor-pointer"
+                                onchange="document.getElementById('div-via-color').classList.toggle('hidden', !this.checked); updateComponent()">
+                        </div>
+                        <div id="div-via-color"
+                            class="hidden flex items-center justify-between p-2 rounded-lg border border-slate-100 bg-slate-50 transition-all">
+                            <span class="text-xs font-semibold text-slate-600">Via</span>
+                            <div class="flex items-center gap-2">
+                                <input type="color" id="prop-gradient-via" value="#6366f1"
+                                    class="h-6 w-6 rounded-full overflow-hidden border-0 p-0 cursor-pointer"
+                                    oninput="updateComponent()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between p-2 rounded-lg border border-slate-100 bg-slate-50">
+                        <span class="text-xs font-semibold text-slate-600">To</span>
+                        <div class="flex items-center gap-2">
+                            <input type="color" id="prop-gradient-to" value="#9333ea"
+                                class="h-6 w-6 rounded-full overflow-hidden border-0 p-0 cursor-pointer"
+                                oninput="updateComponent()">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 pt-2">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Rounding</label>
+                        <div class="bg-slate-100 p-1 rounded-lg flex segmented-control-container gap-1"
+                            data-target="prop-rounded">
+                            <button class="flex-1 py-1.5 text-[10px] rounded-md transition-all"
+                                data-value="rounded-none" onclick="setSegment(this)">
+                                <div class="w-3 h-3 border border-current"></div>
+                            </button>
+                            <button class="flex-1 py-1.5 text-[10px] rounded-md transition-all" data-value="rounded-md"
+                                onclick="setSegment(this)">
+                                <div class="w-3 h-3 border border-current rounded-sm"></div>
+                            </button>
+                            <button class="flex-1 py-1.5 text-[10px] rounded-md transition-all" data-value="rounded-lg"
+                                onclick="setSegment(this)">
+                                <div class="w-3 h-3 border border-current rounded"></div>
+                            </button>
+                            <button class="flex-1 py-1.5 text-[10px] rounded-md transition-all" data-value="rounded-xl"
+                                onclick="setSegment(this)">
+                                <div class="w-3 h-3 border border-current rounded-md"></div>
+                            </button>
+                            <button class="flex-1 py-1.5 text-[10px] rounded-md transition-all"
+                                data-value="rounded-full" onclick="setSegment(this)">
+                                <div class="w-3 h-3 border border-current rounded-full"></div>
+                            </button>
+                        </div>
+                        <select id="prop-rounded" class="hidden" onchange="updateComponent()">
+                            <option value="rounded-none">Square</option>
+                            <option value="rounded-md">Medium</option>
+                            <option value="rounded-lg" selected>Large</option>
+                            <option value="rounded-xl">X-Large</option>
+                            <option value="rounded-full">Full</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Shadow</label>
+                        <div class="bg-slate-100 p-1 rounded-lg flex segmented-control-container"
+                            data-target="prop-shadow">
+                            <button class="flex-1 py-1.5 text-xs rounded-md transition-all" data-value="shadow-none"
+                                onclick="setSegment(this)">No</button>
+                            <button class="flex-1 py-1.5 text-xs rounded-md transition-all" data-value="shadow"
+                                onclick="setSegment(this)">Md</button>
+                            <button class="flex-1 py-1.5 text-xs rounded-md transition-all" data-value="shadow-lg"
+                                onclick="setSegment(this)">Lg</button>
+                        </div>
+                        <select id="prop-shadow" class="hidden" onchange="updateComponent()">
+                            <option value="shadow-none">None</option>
+                            <option value="shadow-sm">Subtle</option>
+                            <option value="shadow">Normal</option>
+                            <option value="shadow-lg" selected>Floating</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Border -->
+                <div class="pt-2">
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Border</label>
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2">
+                            <div class="flex-1 bg-slate-100 p-1 rounded-lg flex segmented-control-container"
+                                data-target="prop-border-width">
+                                <button class="flex-1 py-1.5 text-xs rounded-md transition-all" data-value="border-0"
+                                    onclick="setSegment(this); document.getElementById('prop-border-custom').value = '';">None</button>
+                                <button class="flex-1 py-1.5 text-xs rounded-md transition-all" data-value="border"
+                                    onclick="setSegment(this); document.getElementById('prop-border-custom').value = '';">1px</button>
+                                <button class="flex-1 py-1.5 text-xs rounded-md transition-all" data-value="border-2"
+                                    onclick="setSegment(this); document.getElementById('prop-border-custom').value = '';">2px</button>
+                            </div>
+                            <input type="color" id="prop-border-color" value="#e2e8f0"
+                                class="h-9 w-9 rounded-lg cursor-pointer border border-slate-200 p-1 bg-white"
+                                oninput="updateComponent()">
+                        </div>
+
+                        <div class="flex items-center gap-2 bg-slate-50 p-2 rounded-lg border border-slate-100">
+                            <span class="text-[10px] font-bold text-slate-500 uppercase">Custom Width</span>
+                            <input type="number" id="prop-border-custom" placeholder="0" min="0" max="20"
+                                class="w-16 bg-white border border-slate-200 rounded px-2 py-1 text-xs text-center focus:outline-none focus:border-blue-500"
+                                oninput="updateComponent()">
+                            <span class="text-xs text-slate-400">px</span>
+                        </div>
+                    </div>
+
+                    <select id="prop-border-width" class="hidden" onchange="updateComponent()">
+                        <option value="border-0">None</option>
+                        <option value="border">Thin</option>
+                        <option value="border-2">Medium</option>
+                    </select>
+                </div>
+            </section>
+
+            <div class="h-px bg-slate-100 w-full"></div>
+
+            <!-- 5. INTERACTIONS -->
+            <section class="space-y-4">
+                <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Interactions</h3>
+
+                <div class="flex items-center justify-between p-2 rounded-lg border border-slate-100 bg-slate-50">
+                    <span class="text-xs font-semibold text-slate-600">Hover Background</span>
+                    <div class="flex items-center gap-2">
+                        <input type="color" id="prop-hover-bg" value="#2563eb"
+                            class="h-6 w-6 rounded-full overflow-hidden cursor-pointer border-0 p-0"
+                            oninput="updateComponent()">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Animation</label>
+                        <select id="prop-transition"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs focus:outline-none focus:border-blue-500 transition-all cursor-pointer"
+                            onchange="updateComponent()">
+                            <option value="none">Instant</option>
+                            <option value="all" selected>Smooth (All)</option>
+                            <option value="transform">Bounce Only</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-0.5">Click Effect</label>
+                        <label
+                            class="flex items-center gap-2 p-1.5 border border-slate-200 rounded-lg bg-slate-50 cursor-pointer hover:bg-white transition-colors">
+                            <input type="checkbox" id="prop-scale"
+                                class="rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                                onchange="updateComponent()">
+                            <span class="text-xs font-medium text-slate-600">Scale</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Hidden inputs for validation / simple mode -->
+                <input type="hidden" id="prop-tracking" value="tracking-normal">
+                <input type="hidden" id="prop-aria-label">
+            </section>
+
+        </div>
+    </aside>
+
+    <!-- TOAST NOTIFICATIONS -->
+    <div id="toast-container"
+        class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <!-- Layout helpers moved to script.js -->
+</body>
+
+</html>
